@@ -1,0 +1,18 @@
+# Habilitar rewrite engine
+RewriteEngine On
+
+# Redirigir todas las peticiones a api/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Permitir acceso directo a uploads
+RewriteRule ^uploads/(.*)$ uploads/$1 [L]
+
+# Headers CORS
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "http://localhost"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
